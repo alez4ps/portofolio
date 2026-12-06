@@ -346,7 +346,7 @@ article{transition:transform .25s ease-out}
 <footer>© 2026 Aleza Andhika. All Rights Reserved.</footer>
 
 <div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt" aria-hidden="true"><div class="mb glass" id="mb"></div></div>
-<audio id="bgm" src="sound.mp4" loop preload="none"></audio>
+<audio id="bgm" src="sound.mp3" loop preload="none"></audio>
 <button id="snd" class="glass" aria-label="Toggle ambient sound" aria-pressed="false">🔇</button>
 <button id="top" class="glass" aria-label="Back to top">↑</button>
 
@@ -500,7 +500,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();const n=$('#n').value.t
  catch(err){fm.textContent='Could not send the message. Please try again or email '+TO+' directly.'}
  finally{sbtn.disabled=false}});
 
-/* ambient sound (sound.mp4, default OFF) */
+/* ambient sound (sound.mp3, default OFF) */
 const sb=$('#snd'),bgm=$('#bgm');let on=false,fade;
 bgm.volume=0;
 function ramp(to,done){clearInterval(fade);fade=setInterval(()=>{const d=to-bgm.volume;if(Math.abs(d)<.03){bgm.volume=to;clearInterval(fade);done&&done()}else bgm.volume=Math.min(1,Math.max(0,bgm.volume+Math.sign(d)*.03))},50)}
@@ -508,7 +508,7 @@ function setSound(v){on=v;sb.setAttribute('aria-pressed',v);sb.textContent=v?'�
 sb.onclick=()=>{
  if(!on){setSound(true);bgm.play().then(()=>ramp(.6)).catch(()=>setSound(false))}
  else{setSound(false);ramp(0,()=>bgm.pause())}};
-bgm.addEventListener('error',()=>{setSound(false);sb.title='sound.mp4 not found'});
+bgm.addEventListener('error',()=>{setSound(false);sb.title='sound.mp3 not found'});
 })();
 </script>
 </body>
